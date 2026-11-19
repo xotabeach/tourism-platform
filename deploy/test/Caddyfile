@@ -45,7 +45,7 @@
 
 # Public landing. Keep the Unicode domain in DNS/UI and its ASCII form here,
 # where Caddy and certificate automation handle it consistently.
-xn--h1adgncbn4e.xn--p1ai, www.xn--h1adgncbn4e.xn--p1ai {
+xn--h1adgncbn4e.xn--p1ai, www.xn--h1adgncbn4e.xn--p1ai, crimeantrip.ru, www.crimeantrip.ru {
 	encode zstd gzip
 
 	header {
