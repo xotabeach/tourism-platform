@@ -177,10 +177,11 @@ services:
     volumes:
       - media-data:/app/data/media
     networks:
-      # private = DB/Redis (internal). edge = outbound HTTPS (FCM) + reachability
-      # from Caddy without publishing host ports.
+      # Keep DB/Redis private and accept Caddy over edge. Add IPv6 egress:
+      # the provider's SMTP endpoint is reachable over IPv6 from this host.
       - private
       - edge
+      - support-egress
     security_opt:
       - no-new-privileges:true
     logging: *default-logging
@@ -516,6 +517,13 @@ volumes:
   media-data:
 
 networks:
+  # Dedicated outbound network, no host ports or database services. Docker
+  # manages IPv6 NAT; choose a different ULA subnet if it overlaps locally.
+  support-egress:
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: ${SUPPORT_EGRESS_IPV6_SUBNET:-fd42:4354:2026:12::/64}
   edge:
   private:
     internal: true
