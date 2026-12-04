@@ -1,0 +1,19 @@
+{
+  "compose_dir": "/opt/crimeatrip-test",
+  "staging_dir": "/var/lib/crimeatrip-backup",
+  "recipient_cert": "/etc/crimeatrip-backup/backup-recipient.pem",
+  "ssh_identity": "/etc/crimeatrip-backup/reg-upload",
+  "known_hosts": "/etc/crimeatrip-backup/known_hosts",
+  "remote_user": "REPLACE_USER",
+  "remote_host": "REPLACE_HOST",
+  "remote_dir": "crimeatrip-backups",
+  "notification_env": "/opt/crimeatrip-test/server.env",
+  "ssh_port": 22,
+  "remote_budget_bytes": 13000000000,
+  "local_budget_bytes": 4000000000,
+  "db_max_bytes": 256000000,
+  "media_max_bytes": 2000000000,
+  "reserve_bytes": 256000000,
+  "freshness_hours": 30,
+  "timeout_seconds": 7200
+}
