@@ -1,0 +1,7 @@
+__pycache__/
+config.json
+*.pem
+reg-upload*
+known_hosts
+.env*
+*.cms

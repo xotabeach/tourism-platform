@@ -1,0 +1,7 @@
+# EXAMPLE ONLY. Install only after owner review, a successful restore and notifier test.
+# This example assumes the HOST cron timezone is UTC (23:10 UTC = 02:10 Moscow).
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# /etc/cron.d format; CPU index 1 must exist on this host.
+10 23 * * * root nice -n 10 taskset -c 1 python3 /opt/crimeatrip-platform/scripts/backup/daily_backup.py /etc/crimeatrip-backup/config.json >>/var/log/crimeatrip-backup-cron.log 2>&1
+25 * * * * root nice -n 10 python3 /opt/crimeatrip-platform/scripts/backup/daily_backup.py /etc/crimeatrip-backup/config.json --check-freshness >>/var/log/crimeatrip-backup-cron.log 2>&1
